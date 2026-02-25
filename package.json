@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "tsx watch src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -17,9 +18,5 @@
   "bugs": {
     "url": "https://github.com/valmtv/rick-and-morty-node-wrapper/issues"
   },
-  "homepage": "https://github.com/valmtv/rick-and-morty-node-wrapper#readme",
-  "devDependencies": {
-    "@types/node": "^25.3.0",
-    "typescript": "^5.9.3"
-  }
+  "homepage": "https://github.com/valmtv/rick-and-morty-node-wrapper#readme"
 }
