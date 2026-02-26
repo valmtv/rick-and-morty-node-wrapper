@@ -3,8 +3,7 @@ import type { ApiResponse } from '../types';
 const BASE_URL = 'https://rickandmortyapi.com/api';
 
 export async function apiRequest<T>(endpoint: string): Promise<T> {
-    const url = `${BASE_URL}${endpoint}`;
-    
+    const url = endpoint.startsWith('http') ? endpoint : `${BASE_URL}${endpoint}`;    
     const response = await fetch(url);
 
     if (!response.ok) {
