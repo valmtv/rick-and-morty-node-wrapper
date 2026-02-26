@@ -17,5 +17,17 @@
   "bugs": {
     "url": "https://github.com/valmtv/rick-and-morty-node-wrapper/issues"
   },
-  "homepage": "https://github.com/valmtv/rick-and-morty-node-wrapper#readme"
+  "homepage": "https://github.com/valmtv/rick-and-morty-node-wrapper#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.3.1",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.6",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
 }
