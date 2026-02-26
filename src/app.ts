@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from 'express';
 import { apiRequest, fetchAllPages } from './lib/apiRequest';
+import { searchHandler } from './controlers/searchControler';
 
 const app = express();
 
@@ -29,5 +30,6 @@ app.get('/test-fetch-all', async (req: Request, res: Response) => {
     }
 });
 
+app.get('/search', searchHandler);
 
 export default app;
