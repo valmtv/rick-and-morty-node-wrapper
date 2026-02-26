@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import { apiRequest, fetchAllPages } from './lib/apiRequest';
 import { searchHandler } from './controlers/searchControler';
-import { getTempPairCounts } from './services/topPairsService';
+import { getTopPairs } from './services/topPairsService';
 
 const app = express();
 
@@ -34,7 +34,7 @@ app.get('/test-fetch-all', async (req: Request, res: Response) => {
 // Temp Test
 app.get('/temp-pairs', async (req, res) => {
     try {
-        const data = await getTempPairCounts();
+        const data = await getTopPairs(10, 50, 5);
         res.status(200).json(data);
     } catch (error) {
         console.error(error);
