@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from 'express';
-import { apiRequest } from './lib/apiRequest';
+import { apiRequest, fetchAllPages } from './lib/apiRequest';
 
 const app = express();
 
@@ -17,5 +17,17 @@ app.get('/test-api', async (req: Request, res: Response) => {
         res.status(500).json({ error: 'Failed to fetch from Rick and Morty API' });
     }
 });
+
+// Temp Test 
+app.get('/test-fetch-all', async (req: Request, res: Response) => {
+    try {
+        const data = await fetchAllPages('/character/?name=Rick');
+        res.status(200).json(data);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Failed to fetch all pages from Rick and Morty API' });
+    }
+});
+
 
 export default app;

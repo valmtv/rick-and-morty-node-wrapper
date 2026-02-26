@@ -1,3 +1,5 @@
+import type { ApiResponse } from '../types';
+
 const BASE_URL = 'https://rickandmortyapi.com/api';
 
 export async function apiRequest<T>(endpoint: string): Promise<T> {
@@ -13,4 +15,20 @@ export async function apiRequest<T>(endpoint: string): Promise<T> {
     }
 
     return response.json();
+}
+
+// Fetches all pages by requesting info.next page
+export async function fetchAllPages<T>(endpoint: string): Promise<T[]> {
+    let allResults: T[] = [];
+    let nextUrl: string | null = endpoint;
+
+    while (nextUrl) {
+        const data: ApiResponse<T> = await apiRequest<ApiResponse<T>>(nextUrl);
+        if (data && data.results) {
+            allResults = allResults.concat(data.results);
+        }
+        nextUrl = data.info?.next || null;
+    }
+
+    return allResults;
 }
