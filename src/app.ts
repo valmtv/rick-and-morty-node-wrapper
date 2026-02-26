@@ -1,9 +1,21 @@
-import express, { Request, Response } from 'express';
+import express, { type Request, type Response } from 'express';
+import { apiRequest } from './lib/apiRequest';
 
 const app = express();
 
 app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({ status: 'ok', message: 'Server is running' });
+});
+
+// Temp Test
+app.get('/test-api', async (req: Request, res: Response) => {
+    try {
+        const data = await apiRequest('/character/1');
+        res.status(200).json(data);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Failed to fetch from Rick and Morty API' });
+    }
 });
 
 export default app;
