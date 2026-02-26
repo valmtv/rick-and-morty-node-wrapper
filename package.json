@@ -1,0 +1,22 @@
+{
+  "name": "rick-and-morty-node-wrapper",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/valmtv/rick-and-morty-node-wrapper.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/valmtv/rick-and-morty-node-wrapper/issues"
+  },
+  "homepage": "https://github.com/valmtv/rick-and-morty-node-wrapper#readme"
+}
