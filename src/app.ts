@@ -1,6 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import { apiRequest, fetchAllPages } from './lib/apiRequest';
 import { searchHandler } from './controlers/searchControler';
+import { getTempEpisodeData } from './services/topPairsService';
 
 const app = express();
 
@@ -27,6 +28,17 @@ app.get('/test-fetch-all', async (req: Request, res: Response) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Failed to fetch all pages from Rick and Morty API' });
+    }
+});
+
+// Temp Test
+app.get('/temp-pairs', async (req, res) => {
+    try {
+        const data = await getTempEpisodeData();
+        res.status(200).json(data);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Failed to fetch' });
     }
 });
 
