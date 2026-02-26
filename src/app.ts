@@ -2,6 +2,7 @@ import express, { type Request, type Response } from 'express';
 import { apiRequest, fetchAllPages } from './lib/apiRequest';
 import { searchHandler } from './controlers/searchControler';
 import { getTopPairs } from './services/topPairsService';
+import { topPairsHandler } from './controlers/topPairsControler';
 
 const app = express();
 
@@ -43,5 +44,6 @@ app.get('/temp-pairs', async (req, res) => {
 });
 
 app.get('/search', searchHandler);
+app.get('/top-pairs', topPairsHandler);
 
 export default app;

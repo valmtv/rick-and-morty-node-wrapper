@@ -37,7 +37,7 @@ export function countCharacterPairs(episodes: Episode[]): Map<string, number> {
 }
 
 
-export async function getTopPairs(min?: number, max?: number, limit?: number): Promise<TopPairResult[]> {
+export async function getTopPairs(min?: number, max?: number, limit: number = 20): Promise<TopPairResult[]> {
     const episodes = await fetchAllPages<Episode>('/episode');
     const pairCountsMap = countCharacterPairs(episodes);
 
